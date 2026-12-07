@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>VELORA — A Little Message for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --gold:#d7b56d; --gold2:#f1d99c; --bg:#080808; --muted:#a8a39a; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100svh; color:#f7f2e8; background:
+      radial-gradient(ellipse at 50% 0%, rgba(174,133,58,.16), transparent 48%),
+      radial-gradient(ellipse at 10% 100%, rgba(174,133,58,.08), transparent 40%), var(--bg);
+      font-family:"DM Sans",sans-serif; display:grid; place-items:center; padding:24px; overflow-x:hidden;
+    }
+    .grain { position:fixed; inset:0; pointer-events:none; opacity:.055; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"); }
+    .card { width:min(100%, 480px); text-align:center; position:relative; padding:42px 28px 34px; border:1px solid rgba(215,181,109,.38); border-radius:24px; background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)); box-shadow:0 24px 90px rgba(0,0,0,.58), inset 0 1px rgba(255,255,255,.06); animation:rise .9s ease both; }
+    .ornament { color:var(--gold); letter-spacing:8px; font-size:12px; margin-bottom:20px; }
+    .brand { font-family:"Cormorant Garamond",serif; font-size:clamp(48px,13vw,68px); letter-spacing:.19em; padding-left:.19em; line-height:1; font-weight:500; color:var(--gold2); text-shadow:0 0 32px rgba(215,181,109,.18); }
+    .rule { width:66px; height:1px; margin:22px auto 24px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    h1 { font-family:"Cormorant Garamond",serif; font-size:30px; font-weight:500; margin:0 0 10px; }
+    .sub { color:var(--muted); font-size:13px; line-height:1.7; margin:0 auto 26px; max-width:330px; }
+    label { display:block; text-align:left; color:#d8c9a9; font-size:12px; letter-spacing:.08em; margin:0 0 9px 3px; }
+    input { width:100%; border:1px solid rgba(215,181,109,.35); border-radius:12px; background:rgba(0,0,0,.42); color:#fff; padding:16px 15px; font:inherit; outline:none; transition:.2s; }
+    input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(215,181,109,.1); }
+    button { width:100%; border:0; border-radius:12px; margin-top:15px; padding:16px; color:#17120a; background:linear-gradient(110deg,#b9914b,#f0d99c,#c29a53); font:600 13px "DM Sans",sans-serif; letter-spacing:.13em; cursor:pointer; transition:transform .2s,filter .2s; }
+    button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+    button:disabled { opacity:.65; cursor:wait; transform:none; }
+    .notice { margin:17px 2px 0; color:#8f8a80; font-size:11px; line-height:1.6; }
+    .result { display:none; padding:18px 8px 4px; animation:rise .5s ease both; }
+    .result.show { display:block; }
+    .result p { font-family:"Cormorant Garamond",serif; font-size:29px; line-height:1.25; color:var(--gold2); margin:8px 0 4px; }
+    .heart { color:#e7b5a9; }
+    .again { background:transparent; color:var(--gold2); border:1px solid rgba(215,181,109,.35); margin-top:18px; }
+    .error { min-height:17px; margin:10px 0 0; color:#e7a39a; font-size:12px; }
+    footer { margin-top:25px; color:#777168; font-size:10px; letter-spacing:.18em; }
+    @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:380px) { .card { padding:34px 20px 28px; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="card">
+    <div class="ornament">✦ &nbsp; ✧ &nbsp; ✦</div>
+    <div class="brand">VELORA</div>
+    <div class="rule"></div>
+    <section id="formSection">
+      <h1>A little message for you</h1>
+      <p class="sub">Enter your name and discover your message.</p>
+      <form id="nameForm">
+        <label for="visitorName">YOUR NAME</label>
+        <input id="visitorName" name="name" maxlength="40" autocomplete="name" placeholder="Type your name..." required>
+        <button id="submitBtn" type="submit">REVEAL MY MESSAGE</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <p class="notice">Privacy notice: When you submit, the name you enter will be shared with the VELORA site owner. Please enter only a name you are comfortable sharing.</p>
+    </section>
+    <section class="result" id="result" aria-live="polite">
+      <div class="ornament">✧ &nbsp; ✦ &nbsp; ✧</div>
+      <p id="message"></p>
+      <button class="again" id="againBtn" type="button">TRY AGAIN</button>
+    </section>
+    <footer>A MOMENT BY VELORA</footer>
+  </main>
+<script>
+  const form = document.getElementById('nameForm');
+  const input = document.getElementById('visitorName');
+  const button = document.getElementById('submitBtn');
+  const error = document.getElementById('error');
+  const formSection = document.getElementById('formSection');
+  const result = document.getElementById('result');
+  const message = document.getElementById('message');
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const name = input.value.trim();
+    if (!name) { error.textContent = 'Please enter your name.'; return; }
+    error.textContent = '';
+    const isManav = name.toLocaleLowerCase() === 'manav';
+    message.textContent = isManav
+      ? 'Your future is very luxurious. Byyy! 💎'
+      : 'Byyy! Enjoy your life. ❤️';
+    formSection.style.display = 'none';
+    result.classList.add('show');
+
+    // Optional notification: configure the backend in server.js before deploying.
+    try {
+      await fetch('/api/submit-name', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, status: isManav ? 'special' : 'normal' })
+      });
+    } catch (_) {
+      // The message experience still works if notifications are not configured.
+    }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', () => {
+    input.value = '';
+    result.classList.remove('show');
+    formSection.style.display = 'block';
+    input.focus();
+  });
+</script>
+</body>
+</html>
